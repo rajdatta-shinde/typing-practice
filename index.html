@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Typing Practice</h1>
+            <div class="header-controls">
+                <button id="themeToggle" class="btn-icon" aria-label="Toggle theme">🌓</button>
+            </div>
+        </header>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel">
+            <div class="settings-group">
+                <label for="paragraphSize">Paragraph Length</label>
+                <div class="lock-picker" id="paragraphLockPicker" tabindex="0" role="listbox" aria-label="Paragraph length">
+                    <div class="lock-picker__bezel"></div>
+                    <div class="lock-picker__viewport">
+                        <div class="lock-picker__wheel">
+                            <div class="lock-picker__item" data-value="50" role="option"><span class="lock-picker__num">50</span></div>
+                            <div class="lock-picker__item" data-value="100" role="option"><span class="lock-picker__num">100</span></div>
+                            <div class="lock-picker__item" data-value="200" role="option"><span class="lock-picker__num">200</span></div>
+                            <div class="lock-picker__item" data-value="300" role="option"><span class="lock-picker__num">300</span></div>
+                            <div class="lock-picker__item" data-value="500" role="option"><span class="lock-picker__num">500</span></div>
+                            <div class="lock-picker__item" data-value="1000" role="option"><span class="lock-picker__num">1000</span></div>
+                        </div>
+                    </div>
+                    <div class="lock-picker__chrome lock-picker__chrome--top"></div>
+                    <div class="lock-picker__chrome lock-picker__chrome--bottom"></div>
+                    <div class="lock-picker__window"></div>
+                </div>
+                <select id="paragraphSize" hidden aria-hidden="true">
+                    <option value="50">50 characters</option>
+                    <option value="100">100 characters</option>
+                    <option value="200" selected>200 characters</option>
+                    <option value="300">300 characters</option>
+                    <option value="500">500 characters</option>
+                    <option value="1000">1000 characters</option>
+                </select>
+            </div>
+            <div class="settings-group">
+                <button id="generateBtn" class="btn-primary">Generate New Text</button>
+            </div>
+            <div class="settings-group settings-toggles">
+                <label class="toggle-label">
+                    <input type="checkbox" id="soundToggle" checked>
+                    <span>Typewriter Sound</span>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="keyboardToggle" checked>
+                    <span>Show Keyboard</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">WPM</span>
+                <span class="stat-value" id="wpm">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Accuracy</span>
+                <span class="stat-value" id="accuracy">100%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="time">0s</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Errors</span>
+                <span class="stat-value" id="errors">0</span>
+            </div>
+        </div>
+
+        <!-- Typing Area -->
+        <div class="typing-area">
+            <div id="textDisplay" class="text-display"></div>
+            <textarea 
+                id="typingInput" 
+                class="typing-input" 
+                placeholder="Start typing here..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+            ></textarea>
+        </div>
+
+        <!-- On-Screen Keyboard - Apple Magic Keyboard Style -->
+        <div id="keyboard" class="keyboard magic-keyboard">
+            <!-- Function Row -->
+            <div class="keyboard-row function-row">
+                <div class="key key-fn"><span class="key-label-bl">esc</span></div>
+                <div class="key key-fn"><span class="key-icon">☀</span><span class="key-label-bl">F1</span></div>
+                <div class="key key-fn"><span class="key-icon">☀</span><span class="key-label-bl">F2</span></div>
+                <div class="key key-fn"><span class="key-icon">▦</span><span class="key-label-bl">F3</span></div>
+                <div class="key key-fn"><span class="key-icon">⌕</span><span class="key-label-bl">F4</span></div>
+                <div class="key key-fn"><span class="key-icon">🎤</span><span class="key-label-bl">F5</span></div>
+                <div class="key key-fn"><span class="key-icon">☾</span><span class="key-label-bl">F6</span></div>
+                <div class="key key-fn"><span class="key-icon">⏮</span><span class="key-label-bl">F7</span></div>
+                <div class="key key-fn"><span class="key-icon">⏯</span><span class="key-label-bl">F8</span></div>
+                <div class="key key-fn"><span class="key-icon">⏭</span><span class="key-label-bl">F9</span></div>
+                <div class="key key-fn"><span class="key-icon">🔇</span><span class="key-label-bl">F10</span></div>
+                <div class="key key-fn"><span class="key-icon">🔉</span><span class="key-label-bl">F11</span></div>
+                <div class="key key-fn"><span class="key-icon">🔊</span><span class="key-label-bl">F12</span></div>
+                <div class="key key-fn"><span class="key-icon">🔒</span></div>
+            </div>
+
+            <!-- Number Row -->
+            <div class="keyboard-row">
+                <div class="key key-dual"><span class="key-top">~</span><span class="key-bot">`</span></div>
+                <div class="key key-dual" data-key="1"><span class="key-top">!</span><span class="key-bot">1</span></div>
+                <div class="key key-dual" data-key="2"><span class="key-top">@</span><span class="key-bot">2</span></div>
+                <div class="key key-dual" data-key="3"><span class="key-top">#</span><span class="key-bot">3</span></div>
+                <div class="key key-dual" data-key="4"><span class="key-top">$</span><span class="key-bot">4</span></div>
+                <div class="key key-dual" data-key="5"><span class="key-top">%</span><span class="key-bot">5</span></div>
+                <div class="key key-dual" data-key="6"><span class="key-top">^</span><span class="key-bot">6</span></div>
+                <div class="key key-dual" data-key="7"><span class="key-top">&</span><span class="key-bot">7</span></div>
+                <div class="key key-dual" data-key="8"><span class="key-top">*</span><span class="key-bot">8</span></div>
+                <div class="key key-dual" data-key="9"><span class="key-top">(</span><span class="key-bot">9</span></div>
+                <div class="key key-dual" data-key="0"><span class="key-top">)</span><span class="key-bot">0</span></div>
+                <div class="key key-dual"><span class="key-top">_</span><span class="key-bot">-</span></div>
+                <div class="key key-dual"><span class="key-top">+</span><span class="key-bot">=</span></div>
+                <div class="key key-delete"><span class="key-icon-del">⌫</span></div>
+            </div>
+
+            <!-- QWERTY Row -->
+            <div class="keyboard-row">
+                <div class="key key-tab"><span class="key-icon-arrow">⇥</span></div>
+                <div class="key" data-key="q"><span class="key-letter">Q</span></div>
+                <div class="key" data-key="w"><span class="key-letter">W</span></div>
+                <div class="key" data-key="e"><span class="key-letter">E</span></div>
+                <div class="key" data-key="r"><span class="key-letter">R</span></div>
+                <div class="key" data-key="t"><span class="key-letter">T</span></div>
+                <div class="key" data-key="y"><span class="key-letter">Y</span></div>
+                <div class="key" data-key="u"><span class="key-letter">U</span></div>
+                <div class="key" data-key="i"><span class="key-letter">I</span></div>
+                <div class="key" data-key="o"><span class="key-letter">O</span></div>
+                <div class="key" data-key="p"><span class="key-letter">P</span></div>
+                <div class="key key-dual"><span class="key-top">{</span><span class="key-bot">[</span></div>
+                <div class="key key-dual"><span class="key-top">}</span><span class="key-bot">]</span></div>
+                <div class="key key-dual"><span class="key-top">|</span><span class="key-bot">\</span></div>
+            </div>
+
+            <!-- ASDF Row -->
+            <div class="keyboard-row">
+                <div class="key key-caps"><span class="key-label-cn">中/英</span></div>
+                <div class="key" data-key="a"><span class="key-letter">A</span></div>
+                <div class="key" data-key="s"><span class="key-letter">S</span></div>
+                <div class="key" data-key="d"><span class="key-letter">D</span></div>
+                <div class="key" data-key="f"><span class="key-letter">F</span><span class="key-bump"></span></div>
+                <div class="key" data-key="g"><span class="key-letter">G</span></div>
+                <div class="key" data-key="h"><span class="key-letter">H</span></div>
+                <div class="key" data-key="j"><span class="key-letter">J</span><span class="key-bump"></span></div>
+                <div class="key" data-key="k"><span class="key-letter">K</span></div>
+                <div class="key" data-key="l"><span class="key-letter">L</span></div>
+                <div class="key key-dual"><span class="key-top">:</span><span class="key-bot">;</span></div>
+                <div class="key key-dual"><span class="key-top">"</span><span class="key-bot">'</span></div>
+                <div class="key key-return"><span class="key-icon-ret">↵</span></div>
+            </div>
+
+            <!-- ZXCV Row -->
+            <div class="keyboard-row">
+                <div class="key key-shift-l"><span class="key-icon-shift">⇧</span></div>
+                <div class="key" data-key="z"><span class="key-letter">Z</span></div>
+                <div class="key" data-key="x"><span class="key-letter">X</span></div>
+                <div class="key" data-key="c"><span class="key-letter">C</span></div>
+                <div class="key" data-key="v"><span class="key-letter">V</span></div>
+                <div class="key" data-key="b"><span class="key-letter">B</span></div>
+                <div class="key" data-key="n"><span class="key-letter">N</span></div>
+                <div class="key" data-key="m"><span class="key-letter">M</span></div>
+                <div class="key key-dual"><span class="key-top">&lt;</span><span class="key-bot">,</span></div>
+                <div class="key key-dual"><span class="key-top">&gt;</span><span class="key-bot">.</span></div>
+                <div class="key key-dual"><span class="key-top">?</span><span class="key-bot">/</span></div>
+                <div class="key key-shift-r"><span class="key-icon-shift">⇧</span></div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="keyboard-row">
+                <div class="key key-mod-sm"><span class="key-icon-mod">🌐</span><span class="key-label-bl">fn</span></div>
+                <div class="key key-mod-sm"><span class="key-icon-mod">⌃</span><span class="key-label-bl">control</span></div>
+                <div class="key key-mod-sm"><span class="key-icon-mod">⌥</span><span class="key-label-bl">option</span></div>
+                <div class="key key-cmd"><span class="key-icon-mod">⌘</span><span class="key-label-bl">command</span></div>
+                <div class="key key-space" data-key=" "></div>
+                <div class="key key-cmd"><span class="key-icon-mod">⌘</span><span class="key-label-bl">command</span></div>
+                <div class="key key-mod-sm"><span class="key-icon-mod">⌥</span><span class="key-label-bl">option</span></div>
+                <div class="key key-arrow"><span class="key-arrow-glyph">◀</span></div>
+                <div class="key-arrow-stack">
+                    <div class="key key-arrow-half"><span class="key-arrow-glyph">▲</span></div>
+                    <div class="key key-arrow-half"><span class="key-arrow-glyph">▼</span></div>
+                </div>
+                <div class="key key-arrow"><span class="key-arrow-glyph">▶</span></div>
+            </div>
+        </div>
+
+        <!-- Restart Button -->
+        <div class="restart-container">
+            <button id="restartBtn" class="btn-secondary">Restart</button>
+        </div>
+
+        <!-- Completion Overlay -->
+        <div id="completionOverlay" class="completion-overlay">
+            <div class="completion-content">
+                <div id="completionMessage" class="completion-message">COMPLETED</div>
+                <div id="completionWPM" class="completion-wpm">0</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- One-time sound-enable prompt (browsers block audio until a click) -->
+    <div id="soundGate" class="sound-gate">
+        <div class="sound-gate__card">
+            <div class="sound-gate__icon">🔊</div>
+            <div class="sound-gate__title">Click to enable sound</div>
+            <div class="sound-gate__sub">Tap anywhere to start</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

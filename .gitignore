@@ -1,0 +1,25 @@
+# OS / system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Windows shortcuts (not part of the web app)
+*.lnk
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Dependencies (none currently, but future-proof)
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Vercel
+.vercel
